@@ -1,0 +1,22 @@
+name: Daily Check-in
+
+on:
+  schedule:
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create daily check-in commit
+        run: |
+          git config user.name "baidaili"
+          git config user.email "370729748+baidaili@users.noreply.github.com"
+          echo "Check-in on $(date -u +%Y-%m-%d)" >> checkin.log
+          git add checkin.log
+          git commit -m "daily check-in $(date -u +%Y-%m-%d)" || echo "Already checked in today"
+          git push
